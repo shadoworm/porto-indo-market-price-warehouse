@@ -1,0 +1,21 @@
+name: "indo_market_price"
+version: "1.0.0"
+config-version: 2
+
+profile: "indo_market_price"
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+
+models:
+  indo_market_price:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+    audit:
+      +schema: audit
+      +materialized: table

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "porto-indo-market-price-warehouse"
+version = "0.1.0"
+description = "End-to-end Indonesia market price data warehouse using Python, AWS S3, Snowflake, dbt, Airflow, and Streamlit."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4>=4.12.3",
+  "boto3>=1.34.0",
+  "dbt-core>=1.9.0",
+  "dbt-snowflake>=1.9.0",
+  "pandas>=2.2.0",
+  "plotly>=5.24.0",
+  "python-dotenv>=1.0.1",
+  "requests>=2.32.0",
+  "snowflake-connector-python[pandas]>=3.12.0",
+  "streamlit>=1.39.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.7.0",
+]
+
+[project.scripts]
+market-price = "market_price_warehouse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
